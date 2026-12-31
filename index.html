@@ -1,0 +1,597 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Master Plan (7A / 7B) — 11' × 16' Paul McCobb Music &amp; Craft Room</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f7f5f0;
+      --content: #ece8e0;
+      --card: #ffffff;
+      --card-border: #e7e2d8;
+      --border: #dcd6ca;
+      --foreground: #1f1c19;
+      --muted-foreground: #5c564f;
+      --primary: #7c4d2b;
+      --primary-foreground: #ffffff;
+      --success: #1f7a4c;
+      --chart-1: #8f5429;
+      --chart-2: #2d6a6e;
+      --chart-3: #b07a38;
+      --chart-4: #4f463f;
+      --chart-5: #496b50;
+      --chart-6: #b5892b;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+    .pin-target { cursor: pointer; transition: opacity 0.15s ease; }
+    .pin-target:hover { opacity: 0.92; }
+    .card-active { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .svg-active rect.zone-rect, .svg-active circle.zone-ring { stroke-width: 2.8; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.28)); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 sm:p-6">
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide uppercase">
+          <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">Final Master Plan · 7A / 7B</span>
+          <span class="text-[var(--muted-foreground)]">11' × 16' (132" × 192") · Paul McCobb Mid-Century Modern</span>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight">Music &amp; Craft Room — Complete Design Spec &amp; Shopping List</h1>
+        <p class="text-sm text-[var(--muted-foreground)] max-w-2xl">
+          Moves your <strong>40" vintage console</strong> into the old armoire nook beneath a <strong>brass sunburst mirror</strong> (unified Music Corner with your <strong>56" piano</strong> &amp; guitar room), places an <strong>angled walnut plant &amp; book ladder</strong> in the sunny foyer nook, balances the wide vestibule doorway with a <strong>wall-hung 2×4 walnut cubby bookcase</strong> left of the <strong>72" Wisconsin Bench</strong>, and mounts a <strong>floating 2×3 walnut cubby unit</strong> under your Sony TV.
+        </p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 text-right shrink-0 space-y-0.5">
+        <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-wide">Overall Room Total</div>
+        <div class="text-xl font-bold tabular-nums">$3,375</div>
+        <div class="text-xs text-[var(--muted-foreground)]">100% real solid wood &amp; steel (zero MDF)</div>
+        <div class="text-xs text-[var(--muted-foreground)]">+$141 optional stained-glass safety gear</div>
+      </div>
+    </header>
+
+    <!-- Dual Render Viewer + Mapped True-Scale Floor Plan -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <!-- Render Viewer (7A & 7B) -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
+        <div class="px-4 py-2.5 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-1.5">
+            <button id="btn-7a" class="px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">View 7A: Office Music Corner + Sunburst</button>
+            <button id="btn-7b" class="px-2.5 py-1 rounded-md font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">View 7B: Vestibule + Both Cubbies</button>
+          </div>
+          <span class="text-[var(--muted-foreground)]">Clicking a pin auto-switches view</span>
+        </div>
+        <div class="relative flex-1 bg-[var(--content)] flex items-center justify-center">
+          <img id="render-img" src="./view7b.jpg" alt="Final Master Plan 7A/7B room render" class="w-full h-full object-cover block" />
+        </div>
+        <div id="render-caption" class="px-4 py-2.5 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
+      </div>
+
+      <!-- True-to-Scale Mapped Floor Plan (192" x 132" with Exact 54" Wide Doorways) -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[var(--card-border)] text-xs">
+          <span class="font-semibold">Mapped Floor Plan (192" × 132", True Scale)</span>
+          <span class="text-[var(--muted-foreground)]">Click pins #1 – #9</span>
+        </div>
+
+        <svg id="floorplan" viewBox="0 0 644 440" class="w-full h-auto block" role="img" aria-label="Final 11 by 16 foot true-to-scale floor plan mapped with pins 1 through 9">
+          <defs>
+            <pattern id="gridMaster" width="34" height="34" patternUnits="userSpaceOnUse" x="50" y="36">
+              <path d="M 34 0 L 0 0 0 34" fill="none" stroke="var(--border)" stroke-width="0.6" stroke-opacity="0.45" />
+            </pattern>
+          </defs>
+
+          <!-- Floor + 1ft Grid -->
+          <rect x="50" y="36" width="544" height="374" fill="var(--background)" fill-opacity="0.65" />
+          <rect x="50" y="36" width="544" height="374" fill="url(#gridMaster)" />
+
+          <!-- 54" (4.5') Wide Door-to-Door Walkway (42" window nook + 54" wide doorway + 36" solid-wall nook = 132") -->
+          <rect x="50" y="155" width="544" height="153" fill="var(--muted-foreground)" fill-opacity="0.08" />
+          <line x1="54" y1="155" x2="590" y2="155" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="5 5" stroke-opacity="0.45" />
+          <line x1="54" y1="308" x2="590" y2="308" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="5 5" stroke-opacity="0.45" />
+          <text x="322" y="236" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" fill-opacity="0.7">54" (4.5') WIDE DOOR-TO-DOOR WALKWAY</text>
+
+          <!-- Outer Walls -->
+          <line x1="50" y1="36" x2="594" y2="36" stroke="var(--foreground)" stroke-width="4" />
+          <line x1="169" y1="36" x2="475" y2="36" stroke="var(--chart-2)" stroke-width="6" />
+          <line x1="169" y1="36" x2="475" y2="36" stroke="var(--background)" stroke-width="2" />
+          <line x1="50" y1="410" x2="594" y2="410" stroke="var(--foreground)" stroke-width="4" />
+          <line x1="50" y1="36" x2="50" y2="155" stroke="var(--foreground)" stroke-width="4" />
+          <line x1="50" y1="308" x2="50" y2="410" stroke="var(--foreground)" stroke-width="4" />
+          <line x1="50" y1="155" x2="50" y2="308" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="4 4" />
+          <line x1="594" y1="36" x2="594" y2="155" stroke="var(--foreground)" stroke-width="4" />
+          <line x1="594" y1="308" x2="594" y2="410" stroke="var(--foreground)" stroke-width="4" />
+          <line x1="594" y1="155" x2="594" y2="308" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+          <!-- Wall Titles -->
+          <text x="322" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">WINDOW WALL — 16' (192")</text>
+          <text x="322" y="432" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">SOLID INTERIOR WALL — 16' (192", Solid)</text>
+          <text x="20" y="223" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted-foreground)" transform="rotate(-90 20 223)">OFFICE / GUITARS (11')</text>
+          <text x="624" y="223" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted-foreground)" transform="rotate(90 624 223)">VESTIBULE (11')</text>
+
+          <!-- Clearances -->
+          <line x1="106" y1="90" x2="198" y2="90" stroke="var(--success)" stroke-width="1.4" stroke-dasharray="3 3" />
+          <text x="152" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success)">36" open</text>
+          <line x1="446" y1="90" x2="544" y2="90" stroke="var(--success)" stroke-width="1.4" stroke-dasharray="3 3" />
+          <text x="495" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success)">39" open</text>
+
+          <!-- EXISTING KEEPERS (Dashed) -->
+          <g>
+            <rect x="203" y="41" width="238" height="102" rx="6" fill="var(--muted-foreground)" fill-opacity="0.16" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="322" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Existing 7' Sofa</text>
+            <text x="322" y="105" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">84" × 36" (Keep)</text>
+          </g>
+          <g>
+            <rect x="52" y="41" width="51" height="112" rx="5" fill="var(--chart-3)" fill-opacity="0.18" stroke="var(--chart-3)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <text x="77" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)" transform="rotate(-90 77 108)">Console 40"</text>
+          </g>
+          <g>
+            <rect x="67" y="340" width="159" height="68" rx="6" fill="var(--chart-3)" fill-opacity="0.18" stroke="var(--chart-3)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <text x="146" y="371" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Existing Piano</text>
+            <text x="146" y="388" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">56" × 24" (Music)</text>
+          </g>
+
+          <!-- MAPPED NEW ITEMS (Clickable Pins #1 – #9) -->
+          <!-- #9 Brass Sunburst Mirror (Wall above 40" Console Stereo) -->
+          <g class="pin-target" data-item="9">
+            <rect class="zone-rect" x="50" y="64" width="6" height="64" rx="2" fill="var(--chart-6)" stroke="var(--chart-6)" stroke-width="1.5" />
+            <circle cx="77" cy="56" r="11" fill="var(--primary)" />
+            <text x="77" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">9</text>
+          </g>
+
+          <!-- #4 Angled Walnut Plant Ladder Shelf (Vestibule wall left of wide doorway: 38"W x 15"D) -->
+          <g class="pin-target" data-item="4">
+            <rect class="zone-rect" x="548" y="41" width="44" height="108" rx="5" fill="var(--chart-5)" fill-opacity="0.28" stroke="var(--chart-5)" stroke-width="1.8" />
+            <text x="570" y="109" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)" transform="rotate(-90 570 109)">Plants</text>
+            <circle cx="570" cy="57" r="11" fill="var(--primary)" />
+            <text x="570" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">4</text>
+          </g>
+
+          <!-- #5 Floating 2x3 Walnut TV Cubbies (Solid wall center under TV: ~40"W x 12"D) -->
+          <g class="pin-target" data-item="5">
+            <rect class="zone-rect" x="242" y="370" width="114" height="36" rx="4" fill="var(--chart-2)" fill-opacity="0.28" stroke="var(--chart-2)" stroke-width="1.8" />
+            <text x="311" y="392" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2×3 Cubby</text>
+            <circle cx="256" cy="388" r="10" fill="var(--primary)" />
+            <text x="256" y="392" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">5</text>
+          </g>
+
+          <!-- #7 Wall-Mounted TV (Directly above #5 Floating Cubbies) -->
+          <g class="pin-target" data-item="7">
+            <rect class="zone-rect" x="248" y="406" width="102" height="5" rx="2" fill="var(--primary)" />
+            <circle cx="299" cy="356" r="11" fill="var(--primary)" />
+            <text x="299" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">7</text>
+          </g>
+
+          <!-- #1 72" Wisconsin Bench (Solid Wall right half) -->
+          <g class="pin-target" data-item="1">
+            <rect class="zone-rect" x="373" y="340" width="204" height="68" rx="6" fill="var(--chart-1)" fill-opacity="0.24" stroke="var(--chart-1)" stroke-width="2" />
+            <text x="475" y="357" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">72" × 24" Lab Bench</text>
+            <circle cx="389" cy="355" r="11" fill="var(--primary)" />
+            <text x="389" y="359" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">1</text>
+          </g>
+
+          <!-- #3 2x Notello Counter Stools (Under left half of #1 Bench) -->
+          <g class="pin-target" data-item="3">
+            <rect class="zone-rect" x="394" y="368" width="96" height="33" rx="5" fill="var(--chart-3)" fill-opacity="0.32" stroke="var(--chart-3)" stroke-width="1.5" stroke-dasharray="3 2" />
+            <text x="452" y="389" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Stools</text>
+            <circle cx="408" cy="384" r="10" fill="var(--primary)" />
+            <text x="408" y="388" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">3</text>
+          </g>
+
+          <!-- #2 Bisley 8-Drawer Steel Art Cabinet (Under right half of #1 Bench) -->
+          <g class="pin-target" data-item="2">
+            <rect class="zone-rect" x="498" y="368" width="66" height="33" rx="5" fill="var(--chart-4)" fill-opacity="0.35" stroke="var(--chart-4)" stroke-width="1.6" stroke-dasharray="3 2" />
+            <text x="539" y="389" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Bisley</text>
+            <circle cx="511" cy="384" r="10" fill="var(--primary)" />
+            <text x="511" y="388" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">2</text>
+          </g>
+
+          <!-- #6 Rejuvenation Imbrie Swing-Arm Sconce (Wall above #1 Bench) -->
+          <g class="pin-target" data-item="6">
+            <rect class="zone-rect" x="458" y="405" width="34" height="5" rx="2" fill="var(--chart-6)" stroke="var(--chart-6)" stroke-width="1.5" />
+            <circle cx="556" cy="355" r="11" fill="var(--primary)" />
+            <text x="556" y="359" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">6</text>
+          </g>
+
+          <!-- #8 Wall-Hung 2x4 Walnut Bookcase (Vestibule wall right of wide doorway, left of #1 Bench!) -->
+          <g class="pin-target" data-item="8">
+            <rect class="zone-rect" x="565" y="314" width="27" height="72" rx="4" fill="var(--chart-5)" fill-opacity="0.34" stroke="var(--chart-5)" stroke-width="1.8" stroke-dasharray="3 2" />
+            <circle cx="578" cy="328" r="11" fill="var(--primary)" />
+            <text x="578" y="332" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">8</text>
+          </g>
+        </svg>
+
+        <!-- Exact Wall Math Strip -->
+        <div class="mt-3 pt-2.5 border-t border-[var(--card-border)] space-y-1 text-xs text-[var(--muted-foreground)]">
+          <div><strong class="text-[var(--foreground)]">Window Wall (192"):</strong> 18" Console + <span class="text-[var(--success)] font-medium">36" open</span> + 84" Sofa + <span class="text-[var(--success)] font-medium">39" open</span> + 15" Ladder Shelf</div>
+          <div><strong class="text-[var(--foreground)]">Solid Wall (192"):</strong> 6" + 56" Piano + <span class="text-[var(--success)] font-medium">8"</span> + 35.5" TV Cubbies + <span class="text-[var(--success)] font-medium">8.5"</span> + 72" Bench + 6"</div>
+          <div><strong class="text-[var(--foreground)]">End Walls (132"):</strong> 42" window nook + <span class="text-[var(--success)] font-medium">54" wide doorway</span> + 36" solid-wall nook</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mapped Shopping Cards (Pins #1 – #9) -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-bold">All 9 Pieces Mapped to Layout &amp; Renders (Pins #1 – #9)</h2>
+        <span class="text-xs text-[var(--muted-foreground)]">Every link photo-verified to match Renders 7A &amp; 7B · Zero cheap laminated MDF</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- Card #1 -->
+        <article data-card="1" class="item-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">1</span>
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">Solid Wall · Right Half</span>
+              </div>
+              <span class="text-sm font-bold tabular-nums">$375</span>
+            </div>
+            <h3 class="font-semibold text-base leading-snug">Diversified Woodcrafts Wisconsin Bench</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>72" W × 24" D × 36" H</strong> · Solid natural oak straight legs, bolted end stretchers, black foot caps, matte-black lab top. True 36" standing height for leaded glass &amp; ceramics.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-[var(--card-border)]">
+            <a href="https://www.craigslist.org/view/d/raleigh-wisconsin-bench-lab-table/5YZkxjhU5MQePeTJ9KcQm2" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+              View on Raleigh Craigslist — $375 ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Card #2 -->
+        <article data-card="2" class="item-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">2</span>
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">Under #1 Bench · Right (View 7B)</span>
+              </div>
+              <span class="text-sm font-bold tabular-nums">$263</span>
+            </div>
+            <h3 class="font-semibold text-base leading-snug">Bisley 8-Drawer Matte-Black Steel Cabinet</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>11" W × 15" D × 23.25" H</strong> · Iconic 1950s UK welded steel (ships assembled), sharp 90° edges, 8 graduated shallow flat drawers (0.85", 1.85", 3.85") for cutters, foil, brushes, paint tubes &amp; clay tools. Room for 2 side-by-side (22"W).
+            </p>
+          </div>
+          <div class="flex flex-col gap-1.5 pt-2 border-t border-[var(--card-border)]">
+            <a href="https://bisley-store.com/products/bisley-8-drawer-under-desk-multidrawer-steel-cabinet" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+              Shop Bisley 8-Drawer (Matte Black / Olive) — $263 ↗
+            </a>
+            <div class="grid grid-cols-2 gap-1.5">
+              <a href="https://bisley-store.com/products/bisley-6-drawer-under-desk-multidrawer-steel-cabinet" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85">
+                6-Drawer ($230) ↗
+              </a>
+              <a href="https://www.craigslist.org/view/d/raleigh-mid-century-modern-small/tfzRtEaGUj3mSX8p65APio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85">
+                CL All-Steel ($275) ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card #3 -->
+        <article data-card="3" class="item-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">3</span>
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">Under #1 Bench · Left</span>
+              </div>
+              <span class="text-sm font-bold tabular-nums">$579 – $724 / pair</span>
+            </div>
+            <h3 class="font-semibold text-base leading-snug">2× Poly &amp; Bark Notello Leather Counter Stools</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>17.5" W × 17.5" D × 29.5" H · 26" Seat Height</strong> · Exact match to your photo: <strong>100% solid American black walnut</strong> splayed tapered legs with H-stretcher + 3.5" minimal curved full-grain Opera Black leather back.
+            </p>
+          </div>
+          <div class="flex flex-col gap-1.5 pt-2 border-t border-[var(--card-border)]">
+            <a href="https://www.polyandbark.com/products/notello-leather-counter-stool-black-walnut?_fid=ea085facc&_pos=1&_sid=cac7dacf2&_ss=r&Color=Opera+Black+%2F+Walnut" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+              Shop Poly &amp; Bark Notello — $362 ($289.60 w/ 2027) ↗
+            </a>
+            <a href="https://www.article.com/product/30076/sede-leather-counter-stool-walnut-and-black" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85">
+              In-Stock Alt: Article Sede Black Leather (27.5"H) — $299 ea. ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Card #4 -->
+        <article data-card="4" class="item-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">4</span>
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">Vestibule Nook · Sunny Window (7B)</span>
+              </div>
+              <span class="text-sm font-bold tabular-nums">$999</span>
+            </div>
+            <h3 class="font-semibold text-base leading-snug">West Elm Mid-Century 38" Angled Ladder Bookshelf</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>38" W × 15" D × 70.25" H</strong> · Dark Walnut finish · Angled front uprights leaning cleanly back with 3 horizontal stepping shelves for your wife's plants &amp; books + single lower drawer. Fits the 42" nook snugly.
+            </p>
+          </div>
+          <div class="flex flex-col gap-1.5 pt-2 border-t border-[var(--card-border)]">
+            <a href="https://www.westelm.com/products/mid-century-bookshelf-wide-h1056/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+              Shop West Elm 38" w/ Drawer (Dark Walnut) — $999 ↗
+            </a>
+            <a href="https://www.westelm.com/products/mid-century-bookshelf-h5336/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85">
+              Open-Shelf Alt (No Drawer, Acorn) — $599 ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Card #5 -->
+        <article data-card="5" class="item-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">5</span>
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">Solid Wall · Under Mounted TV</span>
+              </div>
+              <span class="text-sm font-bold tabular-nums">$120 + $76 bins</span>
+            </div>
+            <h3 class="font-semibold text-base leading-snug">Floating 2×3 Solid Rubberwood Walnut TV Cubbies</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>35.43" W × 23.62" H × 11.5" D</strong> · <strong>100% solid rubberwood</strong> in Dark Walnut (zero MDF), crisp 90° edges. Hang floating 10"–12" off the floor into wall studs with a ~$20 heavy-duty aluminum French cleat/L-brackets + <strong>2× Crate &amp; Barrel Carbon Bins (10.5")</strong>.
+            </p>
+          </div>
+          <div class="flex flex-col gap-1.5 pt-2 border-t border-[var(--card-border)]">
+            <a href="https://www.amazon.com/dp/B0HSXQ8YYJ" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+              Shop Solid Wood 2×3 (Dark Walnut) — $119.98 ↗
+            </a>
+            <div class="grid grid-cols-2 gap-1.5">
+              <a href="https://www.amazon.com/dp/B0H6F1JWZD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85">
+                GDFStudio ($107) ↗
+              </a>
+              <a href="https://www.amazon.com/dp/B0GZLCKCGN" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85">
+                w/ Back Panel ($139) ↗
+              </a>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <a href="https://www.crateandbarrel.com/sortjoy-original-carbon-sculpted-storage-bin-set-of-3/s140567" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85">
+                Carbon Bins ($38 ea) ↗
+              </a>
+              <a href="https://www.krovelmade.com/products/hardwood-floating-bookshelf?variant=52866738782368" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85">
+                Heirloom Krovel ($891) ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card #8 -->
+        <article data-card="8" class="item-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">8</span>
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">Vestibule Wall · Left of Bench (7B)</span>
+              </div>
+              <span class="text-sm font-bold tabular-nums">$159.98</span>
+            </div>
+            <h3 class="font-semibold text-base leading-snug">Wall-Hung 2×4 Solid Rubberwood Desk Cubbies</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>23.62" W × 47.24" H × 12" D</strong> (2 stacked 4-cube modules) · Exact matching <strong>100% solid rubberwood</strong> in Dark Walnut (zero MDF) to #5. Join with mending plates &amp; hang 40" off floor into studs with a ~$20 French cleat/steel L-brackets.
+            </p>
+          </div>
+          <div class="flex flex-col gap-1.5 pt-2 border-t border-[var(--card-border)]">
+            <a href="https://www.amazon.com/dp/B0HX83JYB8" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+              Shop Solid Wood 2×4 Pair (Dark Walnut) — $159.98 ↗
+            </a>
+            <div class="grid grid-cols-2 gap-1.5">
+              <a href="https://www.amazon.com/dp/B0HLLJMCM3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85">
+                w/ Back Panel ($159) ↗
+              </a>
+              <a href="https://www.barkercabinets.com/exposed-wall-cabinet-p/wexposed.htm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85">
+                USA Walnut Ply ($655+) ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card #6 -->
+        <article data-card="6" class="item-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">6</span>
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">Solid Wall · Above #1 Bench</span>
+              </div>
+              <span class="text-sm font-bold tabular-nums">$499</span>
+            </div>
+            <h3 class="font-semibold text-base leading-snug">Rejuvenation Imbrie Brass &amp; Black Swing-Arm Sconce</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>8" Matte-Black Cone Shade (Brass Interior) · 13.7" Arm</strong> · Solid Aged Brass articulating swing arm, machined brass thumbscrew joints, 9' black fabric plug-in cord &amp; brass turnkey switch.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-[var(--card-border)]">
+            <a href="https://www.rejuvenation.com/products/imbrie-articulating-pin-up-sconce-available-in-4-metal-finishes-2/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+              Shop Rejuvenation Imbrie Plug-In Sconce — $499 ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Card #7 -->
+        <article data-card="7" class="item-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">7</span>
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">Solid Wall · Behind Existing 43" TV</span>
+              </div>
+              <span class="text-sm font-bold tabular-nums">$129.99</span>
+            </div>
+            <h3 class="font-semibold text-base leading-snug">SANUS Elite Full-Motion 4D + Shift TV Mount</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>Fits 19"–43" TVs (up to 40 lbs)</strong> · Shifts up to 4" laterally after mounting so your existing Sony TV centers dead-on above the #5 floating walnut cubbies regardless of wall stud positions.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-[var(--card-border)]">
+            <a href="https://www.bestbuy.com/product/sanus-elite-advanced-full-motion-4d-shift-tv-wall-mount-for-tvs-19-43-up-to-40-lbs-shifts-up-to-4-for-perfect-placement-black/J33JYHR6G4" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+              Shop SANUS Mount at Best Buy — $129.99 ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Card #9 -->
+        <article data-card="9" class="item-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">9</span>
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">Office Wall · Above 40" Console (7A)</span>
+              </div>
+              <span class="text-sm font-bold tabular-nums">$134.10</span>
+            </div>
+            <h3 class="font-semibold text-base leading-snug">Ballard Designs Antique-Gold Sunburst Mirror</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>21" Dia Overall · 8" Convex Mirror Center</strong> (Suzanne Kasler #4) · Handcrafted iron in Antique Gold with slender radiating mid-century rays—echoes the brass ceiling fan &amp; swing-arm sconce above your vintage console.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-[var(--card-border)]">
+            <a href="https://www.ballarddesigns.com/suzanne-kasler-sunburst-mirror-234/15125" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+              Shop Ballard Designs Sunburst Mirror — $134.10 ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Complete Itemized Price Tag + Optional Craft Safety + Keepers -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Itemized Budget Table -->
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--card-border)] flex items-center justify-between">
+          <h2 class="font-bold text-base">Complete Itemized Price Breakdown</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">Excludes tax &amp; shipping</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 px-4 font-semibold">Pin</th>
+                <th class="py-2.5 px-3 font-semibold">Item</th>
+                <th class="py-2.5 px-3 font-semibold">Source</th>
+                <th class="py-2.5 px-4 font-semibold text-right">Est. Cost</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr><td class="py-2 px-4 font-bold">#1</td><td class="py-2 px-3">Wisconsin Bench Lab Table (72"×24"×36"H)</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Raleigh Craigslist</td><td class="py-2 px-4 text-right tabular-nums font-medium">$375.00</td></tr>
+              <tr><td class="py-2 px-4 font-bold">#2</td><td class="py-2 px-3">Bisley 8-Drawer Matte-Black Steel Cabinet (1×)</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Bisley Store</td><td class="py-2 px-4 text-right tabular-nums font-medium">$263.00</td></tr>
+              <tr><td class="py-2 px-4 font-bold">#3</td><td class="py-2 px-3">2× Poly &amp; Bark Notello 26" Leather Stools (w/ code 2027)</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Poly &amp; Bark</td><td class="py-2 px-4 text-right tabular-nums font-medium">$579.20</td></tr>
+              <tr><td class="py-2 px-4 font-bold">#4</td><td class="py-2 px-3">West Elm Mid-Century 38" Ladder Bookshelf (Dark Walnut)</td><td class="py-2 px-3 text-[var(--muted-foreground)]">West Elm</td><td class="py-2 px-4 text-right tabular-nums font-medium">$999.00</td></tr>
+              <tr><td class="py-2 px-4 font-bold">#5</td><td class="py-2 px-3">Solid Rubberwood 2×3 Dark Walnut TV Cubbies + 2 Carbon Bins + Wall Cleat</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Amazon + Crate &amp; Barrel</td><td class="py-2 px-4 text-right tabular-nums font-medium">$215.98</td></tr>
+              <tr><td class="py-2 px-4 font-bold">#6</td><td class="py-2 px-3">Rejuvenation Imbrie Aged-Brass &amp; Black Plug-In Sconce</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Rejuvenation</td><td class="py-2 px-4 text-right tabular-nums font-medium">$499.00</td></tr>
+              <tr><td class="py-2 px-4 font-bold">#7</td><td class="py-2 px-3">SANUS Elite 4D + Shift Full-Motion TV Mount (19"–43")</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Best Buy</td><td class="py-2 px-4 text-right tabular-nums font-medium">$129.99</td></tr>
+              <tr><td class="py-2 px-4 font-bold">#8</td><td class="py-2 px-3">Solid Rubberwood 2×4 Dark Walnut Desk Cubbies (2×4-Cube Pair) + Wall Cleat</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Amazon</td><td class="py-2 px-4 text-right tabular-nums font-medium">$179.98</td></tr>
+              <tr><td class="py-2 px-4 font-bold">#9</td><td class="py-2 px-3">Ballard Designs Suzanne Kasler 21" Antique-Gold Sunburst Mirror</td><td class="py-2 px-3 text-[var(--muted-foreground)]">Ballard Designs</td><td class="py-2 px-4 text-right tabular-nums font-medium">$134.10</td></tr>
+            </tbody>
+            <tfoot>
+              <tr class="border-t-2 border-[var(--border)] bg-[var(--background)] font-bold text-sm">
+                <td colspan="3" class="py-3 px-4">Overall Project Total (All 9 Pieces — 100% Solid Wood, Steel &amp; Brass, Zero MDF)</td>
+                <td class="py-3 px-4 text-right tabular-nums">$3,375.25</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Stained Glass Safety + Owned Keepers -->
+      <div class="lg:col-span-4 space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-sm">Optional Stained Glass Bench Gear</h3>
+            <span class="text-xs font-semibold tabular-nums">+$140.74</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Keeps glass chips off the oak floor and solder fumes out of the shared music/lounge room.</p>
+          <div class="flex flex-col gap-1.5">
+            <a href="https://www.delphiglass.com/glass-cutters-tools/glass-cutting-systems/waffle-grid-work-surface-4-pack" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85">
+              <span>Creator's Waffle Grid (4-Pack)</span>
+              <span class="font-bold">$46.95 ↗</span>
+            </a>
+            <a href="https://www.digikey.com/en/products/detail/american-hakko-products-inc/FA400-04/6228795?s=N4IgTCBcDaIBIEMDWSD2ACAYgQQLQBYAGQkAXQF8g" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85">
+              <span>Hakko FA-400 Fume Absorber</span>
+              <span class="font-bold">$93.79 ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-sm">Already Owned Keepers</h3>
+            <span class="text-xs font-semibold text-[var(--success)]">$0</span>
+          </div>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-none p-0 m-0">
+            <li>• <strong class="text-[var(--foreground)]">40" Vintage Console Stereo</strong> → Old armoire nook (Music Corner)</li>
+            <li>• <strong class="text-[var(--foreground)]">56" Spinet Piano</strong> → Solid wall, Office corner</li>
+            <li>• <strong class="text-[var(--foreground)]">7' (84") Sofa</strong> → Centered under window (36" &amp; 39" open sides)</li>
+            <li>• <strong class="text-[var(--foreground)]">Sony 43" TV &amp; Nintendo Wii</strong> → Mounted over #5 floating cubbies</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const IMG_7A = "./view7a.jpg";
+    const IMG_7B = "./view7b.jpg";
+    const CAP_7A = '<strong>View 7A (Toward Office / Guitar Room):</strong> 40" vintage console stereo moved to the old armoire nook under the #9 brushed-brass sunburst mirror · 56" piano · #5 floating 2×3 walnut TV cubbies with Wii &amp; dark bins · #1 72" Wisconsin Bench with #3 Notello black/walnut stools &amp; #6 Rejuvenation Imbrie sconce.';
+    const CAP_7B = '<strong>View 7B (Toward Vestibule):</strong> #4 West Elm 38" angled dark-walnut plant ladder shelf · exact wide 54" vestibule doorway · #8 wall-hung 2×4 walnut cubby bookcase left of the bench · #2 matte-black Bisley 8-drawer steel art cabinet under bench · #5 floating 2×3 walnut TV cubbies.';
+
+    const renderImg = document.getElementById('render-img');
+    const renderCap = document.getElementById('render-caption');
+    const btnA = document.getElementById('btn-7a');
+    const btnB = document.getElementById('btn-7b');
+
+    function setView(v) {
+      const isA = v === '7a';
+      renderImg.src = isA ? IMG_7A : IMG_7B;
+      renderCap.innerHTML = isA ? CAP_7A : CAP_7B;
+      btnA.className = isA
+        ? 'px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
+        : 'px-2.5 py-1 rounded-md font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]';
+      btnB.className = !isA
+        ? 'px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
+        : 'px-2.5 py-1 rounded-md font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]';
+    }
+
+    btnA.addEventListener('click', () => setView('7a'));
+    btnB.addEventListener('click', () => setView('7b'));
+
+    const pins = document.querySelectorAll('.pin-target');
+    const cards = document.querySelectorAll('.item-card');
+
+    function setActive(id, scrollToCard = false) {
+      pins.forEach(p => p.classList.toggle('svg-active', p.dataset.item === id));
+      cards.forEach(c => {
+        const match = c.dataset.card === id;
+        c.classList.toggle('card-active', match);
+        if (match && scrollToCard) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      if (id === '4' || id === '8' || id === '2') setView('7b');
+      else if (id === '9') setView('7a');
+    }
+
+    pins.forEach(p => {
+      p.addEventListener('click', () => setActive(p.dataset.item, true));
+      p.addEventListener('mouseenter', () => setActive(p.dataset.item, false));
+    });
+
+    cards.forEach(c => {
+      c.addEventListener('mouseenter', () => setActive(c.dataset.card, false));
+      c.addEventListener('click', e => {
+        if (e.target.closest('a')) return;
+        setActive(c.dataset.card, false);
+      });
+    });
+
+    setView('7b');
+  </script>
+</body>
+</html>
